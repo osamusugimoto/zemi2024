@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cypress Company - 湘南のハワイアンレストラン＆バー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* カスタムスタイルとローディングスピナー */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3, h4, h5, h6, .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        /* テーマカラー */
+        .bg-primary { background-color: #005A5B; } /* Deep Teal */
+        .bg-secondary { background-color: #FAF3E3; } /* Sandy Beige */
+        .bg-accent { background-color: #FF8C69; } /* Coral */
+        .text-primary { color: #005A5B; }
+        .text-dark { color: #333333; }
+        
+        .hero-section {
+            height: 80vh;
+        }
+
+        /* ローディングスピナー */
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #FFF;
+            border-bottom-color: #FF8C69;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .image-placeholder {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e0e0e0;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+        }
+
+        .image-placeholder img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .faq-answer {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-secondary text-dark">
+
+    <!-- ヘッダー -->
+    <header id="header" class="bg-primary/90 text-white p-4 fixed top-0 left-0 w-full z-50 shadow-lg backdrop-blur-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-display">Cypress Company</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#concept" class="hover:text-accent transition-colors">コンセプト</a>
+                <a href="#menu" class="hover:text-accent transition-colors">メニュー</a>
+                <a href="#gallery" class="hover:text-accent transition-colors">ギャラリー</a>
+                <a href="#faq" class="hover:text-accent transition-colors">Q&A</a>
+                <a href="#info" class="hover:text-accent transition-colors">店舗情報</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- モバイルメニュー -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/90 mt-4">
+            <a href="#concept" class="block py-2 px-4 hover:bg-accent">コンセプト</a>
+            <a href="#menu" class="block py-2 px-4 hover:bg-accent">メニュー</a>
+            <a href="#gallery" class="block py-2 px-4 hover:bg-accent">ギャラリー</a>
+            <a href="#faq" class="block py-2 px-4 hover:bg-accent">Q&A</a>
+            <a href="#info" class="block py-2 px-4 hover:bg-accent">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section class="hero-section relative text-white flex items-center justify-center text-center">
+            <div id="hero-image" class="absolute top-0 left-0 w-full h-full bg-gray-700 image-placeholder z-0">
+                <div class="loader"></div>
+            </div>
+            <div class="absolute top-0 left-0 w-full h-full bg-black/40 z-10"></div>
+            <div class="z-20 p-4">
+                <h1 class="text-4xl md:text-6xl font-display leading-tight">心と身体を満たす、<br>湘南のハワイアン・サンクチュアリ</h1>
+                <p class="mt-4 text-lg">Shonan's Hawaiian sanctuary that fills your heart and body.</p>
+            </div>
+        </section>
+
+        <!-- コンセプトセクション -->
+        <section id="concept" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-display text-center mb-12 text-primary">Concept</h2>
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="md:w-1/2">
+                        <div id="concept-image" class="image-placeholder rounded-lg shadow-xl overflow-hidden">
+                             <div class="loader"></div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">湘南の海風と、ハワイの優しい風が出会う場所。</h3>
+                        <p class="text-base leading-relaxed">
+                            Cypress Companyは、湘南の開放的なビーチカルチャーと、ハワイの温かな「アロハ・スピリット」が融合したモダンな空間です。<br><br>
+                            都会の喧騒から離れ、ゆったりと流れる時間の中で、心と身体をリフレッシュしませんか？<br>
+                            私たちが提供するのは、新鮮な地元食材をふんだんに使った本格的なハワイアンフードと、どこか懐かしい安らぎのひととき。友人や家族、そして大切な人と、特別な時間をお過ごしください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- メニューセクション -->
+        <section id="menu" class="bg-white py-16 sm:py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-display text-center mb-12 text-primary">Recommended Menu</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Menu 1 -->
+                    <div class="bg-secondary rounded-lg shadow-lg overflow-hidden text-center p-6">
+                        <div id="menu-image-1" class="image-placeholder mb-4 rounded">
+                            <div class="loader"></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">湘南しらすのガーリックシュリンプ</h3>
+                        <p class="text-sm">ハワイの定番に湘南名物のしらすを加えた当店オリジナルの一品。香ばしいガーリックとしらすの塩気が食欲をそそります。</p>
+                    </div>
+                    <!-- Menu 2 -->
+                    <div class="bg-secondary rounded-lg shadow-lg overflow-hidden text-center p-6">
+                        <div id="menu-image-2" class="image-placeholder mb-4 rounded">
+                           <div class="loader"></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">アボカドとマグロのポキボウル</h3>
+                        <p class="text-sm">新鮮なマグロとクリーミーなアボカドを特製ソースで和えたハワイのソウルフード。ヘルシーで栄養満点です。</p>
+                    </div>
+                    <!-- Menu 3 -->
+                    <div class="bg-secondary rounded-lg shadow-lg overflow-hidden text-center p-6">
+                        <div id="menu-image-3" class="image-placeholder mb-4 rounded">
+                           <div class="loader"></div>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">リリコイパンケーキ</h3>
+                        <p class="text-sm">ふわふわのパンケーキに、甘酸っぱいリリコイ（パッションフルーツ）ソースをたっぷり。南国の香りあふれるデザートです。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ギャラリーセクション -->
+        <section id="gallery" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-display text-center mb-12 text-primary">Gallery</h2>
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="flex flex-col gap-4">
+                        <div id="gallery-image-1" class="image-placeholder rounded-lg shadow-lg overflow-hidden">
+                           <div class="loader"></div>
+                        </div>
+                        <p class="text-center text-sm px-2">サーフボードが飾られた、温かみのあるウッド調の店内。リラックスした時間をお過ごしいただけます。</p>
+                    </div>
+                     <div class="flex flex-col gap-4">
+                        <div id="gallery-image-2" class="image-placeholder rounded-lg shadow-lg overflow-hidden">
+                           <div class="loader"></div>
+                        </div>
+                        <p class="text-center text-sm px-2">夕日を眺めながら過ごせるオーシャンビューのテラス席。特別な日のディナーにも最適です。</p>
+                    </div>
+                     <div class="flex flex-col gap-4">
+                        <div id="gallery-image-3" class="image-placeholder rounded-lg shadow-lg overflow-hidden">
+                           <div class="loader"></div>
+                        </div>
+                        <p class="text-center text-sm px-2">見た目にも鮮やかなトロピカルカクテル。バーテンダーが一杯ずつ丁寧にお作りします。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- よくある質問セクション -->
+        <section id="faq" class="bg-white py-16 sm:py-24">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h2 class="text-4xl font-display text-center mb-12 text-primary">Q & A</h2>
+                <div class="space-y-4">
+                    <!-- FAQ Item 1 -->
+                    <div class="border border-gray-200 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-4">
+                            <span class="font-bold">予約は必要ですか？</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-4 pb-4 text-gray-700">
+                            <p>ランチタイムはご予約なしでもご利用いただけますが、ディナータイムや週末は混み合いますので、事前のご予約をおすすめしております。お電話または当ウェブサイトからご予約いただけます。</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 2 -->
+                    <div class="border border-gray-200 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-4">
+                            <span class="font-bold">子供連れでも大丈夫ですか？</span>
+                            <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-4 pb-4 text-gray-700">
+                            <p>はい、もちろんです。お子様用の椅子やカトラリーもご用意しておりますので、ご家族でのお食事にも安心してご利用いただけます。アレルギーなどございましたら、スタッフまでお気軽にお声がけください。</p>
+                        </div>
+                    </div>
+                    <!-- FAQ Item 3 -->
+                    <div class="border border-gray-200 rounded-lg">
+                        <button class="faq-question w-full flex justify-between items-center text-left p-4">
+                            <span class="font-bold">駐車場はありますか？</span>
+                             <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="faq-answer px-4 pb-4 text-gray-700">
+                            <p>申し訳ございませんが、当店専用の駐車場はございません。お手数ですが、お近くのコインパーキングをご利用くださいますようお願いいたします。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報セクション -->
+        <section id="info" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-display text-center mb-12 text-primary">Information</h2>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2">
+                        <ul class="space-y-4 text-lg">
+                            <li><strong class="w-24 inline-block">住所:</strong> 神奈川県茅ケ崎市東海岸南1-2-3</li>
+                            <li><strong class="w-24 inline-block">営業時間:</strong> Lunch: 11:30 - 15:00</li>
+                            <li class="ml-28">Dinner: 17:00 - 22:00</li>
+                            <li><strong class="w-24 inline-block">電話番号:</strong> 0467-12-3456</li>
+                            <li><strong class="w-24 inline-block">定休日:</strong> 毎週火曜日</li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 h-80 bg-gray-300 rounded-lg shadow-lg flex items-center justify-center">
+                        <!-- Google Mapsの埋め込み用プレースホルダー -->
+                        <p class="text-gray-500">Google Map Loading...</p>
+                        <!-- 実際のコード例 -->
+                        <!-- <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-primary text-white text-center p-6">
+        <p>&copy; <span id="current-year"></span> Cypress Company. All Rights Reserved.</p>
+    </footer>
+
+<script type="module">
+    // --- モバイルメニューのトグル ---
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // --- ナビゲーションリンククリックでメニューを閉じる ---
+    const navLinks = document.querySelectorAll('#mobile-menu a, #header nav a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            // スムーズスクロールのための処理
+            const targetId = link.getAttribute('href');
+            if(targetId.startsWith('#')) {
+                e.preventDefault();
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // --- フッターの年を自動更新 ---
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // --- FAQアコーディオン ---
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+            const answer = question.nextElementSibling;
+            const icon = question.querySelector('svg');
+
+            if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                answer.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // 他の開いている回答を閉じる
+                document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+                document.querySelectorAll('.faq-question svg').forEach(ic => ic.style.transform = 'rotate(0deg)');
+                
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+    // --- AI画像生成 ---
+    const imageGenerationQueue = [
+        {
+            elementId: 'hero-image',
+            prompt: "A beautiful, photorealistic image of the Shonan coast at sunset, with gentle waves and a serene atmosphere. The sky is a mix of orange, pink, and purple. The view is from a stylish beachside restaurant terrace. --ar 16:9 --style raw"
+        },
+        {
+            elementId: 'concept-image',
+            prompt: "The cozy and stylish interior of a modern Hawaiian restaurant. Natural wood, green plants, surfboards on the wall, warm lighting creating a relaxing and sophisticated 'modern aloha' ambiance. --ar 4:3 --style raw"
+        },
+        {
+            elementId: 'menu-image-1',
+            prompt: "A beautifully plated dish of Hawaiian garlic shrimp with a Japanese twist. Plump, sizzling shrimp in a garlic butter sauce, generously topped with tiny, delicate Shonan shirasu (whitebait). Served in a rustic bowl on a wooden table. Close-up, food photography, appetizing. --ar 3:2 --style raw"
+        },
+        {
+            elementId: 'menu-image-2',
+            prompt: "A vibrant and healthy Hawaiian poke bowl. Fresh, glistening cubes of tuna poke, creamy sliced avocado, edamame, and seaweed, arranged beautifully over a bed of sushi rice. Photorealistic, top-down view, natural light. --ar 3:2 --style raw"
+        },
+        {
+            elementId: 'menu-image-3',
+            prompt: "A delicious stack of three fluffy pancakes, generously drizzled with a bright yellow, sweet and tangy lilikoi (passion fruit) sauce, topped with whipped cream and a mint leaf. Served on a white plate, tropical cafe setting. --ar 3:2 --style raw"
+        },
+        {
+            elementId: 'gallery-image-1',
+            prompt: "The interior of a relaxed, upscale Hawaiian bar in Japan. A long wooden counter, stylish rattan chairs, hanging pendant lights, and large windows showing lush greenery outside. A sense of calm and sophistication. --ar 3:2 --style raw"
+        },
+        {
+            elementId: 'gallery-image-2',
+            prompt: "The outdoor terrace of a beachside restaurant in Shonan, Japan, during a beautiful sunset. Comfortable lounge chairs, wooden deck, and an unobstructed, breathtaking view of the ocean and Mount Fuji in the distance. --ar 3:2 --style raw"
+        },
+        {
+            elementId: 'gallery-image-3',
+            prompt: "A close-up shot of a colorful tropical cocktail in a tiki-style glass, garnished with a slice of pineapple and a paper umbrella. The drink is on a bar counter with the blurry background of a Hawaiian-themed bar. --ar 3:2 --style raw"
+        }
+    ];
+
+    async function generateImage(elementId, prompt) {
+        const placeholder = document.getElementById(elementId);
+        if (!placeholder) {
+            console.error(`Element with id ${elementId} not found.`);
+            return;
+        }
+
+        const loader = placeholder.querySelector('.loader');
+        if (loader) loader.style.display = 'inline-block';
+
+        const apiKey = ""; // APIキーはCanvas環境で自動的に提供されます
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    instances: [{ prompt: prompt }],
+                    parameters: { "sampleCount": 1 }
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            if (result.predictions && result.predictions[0].bytesBase64Encoded) {
+                const img = document.createElement('img');
+                img.src = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                img.alt = prompt.substring(0, 50); // プロンプトをaltテキストに設定
+                img.className = "opacity-0 transition-opacity duration-500";
+                
+                img.onload = () => {
+                    if (loader) loader.style.display = 'none';
+                    placeholder.appendChild(img);
+                    // Fade in effect
+                    setTimeout(() => { img.classList.remove('opacity-0'); }, 100);
+                };
+
+            } else {
+                 throw new Error('No image data in response');
+            }
+        } catch (error) {
+            console.error('Image generation failed for', elementId, ':', error);
+            if (loader) loader.style.display = 'none';
+             placeholder.innerHTML = `<p class="text-xs text-red-500">画像の読み込みに失敗しました</p>`;
+        }
+    }
+
+    // 逐次処理で画像を生成
+    async function processImageGenerationQueue() {
+        for (const item of imageGenerationQueue) {
+            await generateImage(item.elementId, item.prompt);
+        }
+    }
+
+    // ウィンドウが読み込まれたら画像生成を開始
+    window.onload = processImageGenerationQueue;
+
+</script>
+</body>
+</html>
